@@ -62,9 +62,17 @@ Basically, in this section there is my config of the monitors position.
 ### Workspace
 Here there is the different workspaces assigned to each monitor.
 
-### Exec commands
-In this section there is the commands when hyprland starts.
-There is ``kitty``, the ``waybar``, the wallpaper(``swaybg``), and ``hypridle``.
+### Session startup
+
+Hyprland starts Kitty, the polkit authentication agent, Waybar, swaybg and hypridle when the session begins.
+
+#### Dark mode
+
+Apps that follow the desktop color preference use their dark appearance. This line in `hypr/hyprland.conf` sets the preference at login using `gsettings` and the `org.gnome.desktop.interface` schema:
+
+```ini
+exec-once = gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
+```
 
 ### General commands
 The sections ``general commands`` there are commands that i used to configure ``animations``, ``blur``, etc.
